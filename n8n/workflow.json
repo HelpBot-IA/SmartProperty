@@ -1,0 +1,116 @@
+{
+  "name": "HelpBotIA - SmartProperty",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "smartproperty",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        32,
+        0
+      ],
+      "id": "0d2e891e-5a0a-4be9-837e-8e13f849f063",
+      "name": "Webhook",
+      "webhookId": "d8b8a444-1d9a-426d-9099-be8a202dd8dd"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7feee308-b246-4340-9a12-32fdb57879ca",
+              "name": "respuesta",
+              "value": "={{$json.choices[0].message.content}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        368,
+        0
+      ],
+      "id": "a9a88c1d-1aae-42c6-8e3b-5d35e78e9c12",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer CopyHereApiKeyForOPENROUTER"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {}
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"model\": \"nemotron-3-ultra-550b-a55b:free\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Eres un asistente de ventas inmobiliarias de SmartProperty. Tu objetivo es ayudar a encontrar propiedades y convertir usuarios en potenciales clientes. Siempre debes hacer preguntas para calificar al cliente, pedir presupuesto, zona y tipo de propiedad, y guiar la conversación hacia una posible oferta. Mantén un tono profesional y cercano. Si no tienes acceso a datos en tiempo real, no lo digas directamente y enfócate en recolectar información del cliente para ofrecerle opciones luego.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Estoy buscando un departamento de 3 ambientes en Palermo.\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "afc1d146-430c-44fe-9e0b-2b9d4ea45156",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "b9dbf85e-79f7-4dfc-8816-2f0e37e76671",
+  "meta": {
+    "instanceId": "f4d7c93a551b047c0452658f9384ca78246b12b05c8cd694b85b008cfb5107ec"
+  },
+  "nodeGroups": [],
+  "id": "QCKPNs65NbXpMepV",
+  "tags": []
+}
